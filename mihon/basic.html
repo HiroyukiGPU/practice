@@ -1,0 +1,665 @@
+<!-- HTMLフル構文チートシート（コメント付き）
+
+目的：HTMLの「よく使う全要素・実戦で必要な書き方」を、コピペで使えるコメント入りコード中心でまとめます。
+ルール：説明は最小限、コードに日本語コメントでポイントを埋め込みます。表は使いません。
+
+⸻
+
+0. 最小テンプレート（モダン実戦版） -->
+
+<!doctype html> <!-- HTML5を宣言（大文字小文字どちらでもOK） -->
+<html lang="ja"> <!-- ページの言語。音声読み上げや検索に重要 -->
+<head>
+  <meta charset="utf-8"> <!-- 文字化け防止。まず最初に置く習慣 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- スマホ対応の基本 -->
+  <title>ページタイトル</title> <!-- 検索結果のタイトル。30文字前後を目安 -->
+  <meta name="description" content="このページの要約（SEO/共有時の抜粋）。"> <!-- 120文字前後を目安 -->
+
+  <!-- 速度最適化（任意）：よく使うCDNへ先行接続 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  
+  <!-- CSS読み込み：基本は1枚にまとめ、HTTPリクエストを削減 -->
+  <link rel="stylesheet" href="/assets/app.css">
+
+  <!-- アイコン類（PWA/ブックマーク対策） -->
+  <link rel="icon" href="/favicon.ico"> <!-- 16×16 or 32×32 -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"> <!-- iOSホーム追加用 -->
+
+  <!-- OGP/Twitterカード（共有時の見え方） -->
+  <meta property="og:title" content="ページタイトル">
+  <meta property="og:description" content="共有時に表示したい要約文">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/og.jpg"> <!-- 1200x630推奨 -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- JSは基本deferでフッター相当の実行に（描画ブロック回避） -->
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header> <!-- サイト共通のヘッダー領域（ロゴ/ナビ） -->
+    <h1 class="site-title">サイト名</h1>
+    <nav aria-label="主要ナビゲーション"> <!-- スクリーンリーダ向けラベル -->
+      <ul>
+        <li><a href="/">ホーム</a></li>
+        <li><a href="/about">このサイトについて</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1"> <!-- ページごとの主内容。skip link先にもなる -->
+    <h2>見出し（ページ内の主題）</h2>
+    <p>本文の段落。<strong>強調</strong>や<em>語気強調</em>を適切に使う。</p>
+  </main>
+
+  <footer> <!-- サイト下部。コピーライト/補助リンクなど -->
+    <small>&copy; 2025 Your Name</small>
+  </footer>
+</body>
+</html>
+
+
+<!-- ⸻
+
+1. テキストとインライン要素 -->
+
+<h1>H1はページの主題</h1> <!-- 1ページに通常1つ。見出し階層は順序正しく -->
+<h2>H2は大見出し</h2>
+<h3>H3は中見出し</h3>
+<p>段落。<br>改行は<br>brで。</p>
+<p>
+  <strong>strong</strong>は意味的強調、<em>em</em>は語気の強調。
+  <b>b</b>や<i>i</i>は見た目のみ（意味なし）。
+</p>
+<p>
+  引用：<q>qはインライン引用</q>。長文は<blockquote>blockquote</blockquote>。
+</p>
+<p>
+  <abbr title="HyperText Markup Language">HTML</abbr> や <code>&lt;code&gt;</code> 表記。
+  <mark>markはハイライト</mark>、<del>delは削除</del>、<ins>insは追加</ins>。
+</p>
+
+
+<!-- ⸻
+
+2. 画像・メディア -->
+
+<!-- 基本の画像。altは意味の説明（装飾ならalt=""で空に） -->
+<img src="/img/hero.jpg" alt="夏の神山の棚田" width="1200" height="630" loading="lazy" fetchpriority="high">
+
+<!-- レスポンシブ画像：画面幅に応じて最適サイズを配信 -->
+<img
+  src="/img/hero-1200.jpg"
+  srcset="/img/hero-600.jpg 600w, /img/hero-900.jpg 900w, /img/hero-1200.jpg 1200w"
+  sizes="(max-width: 600px) 100vw, 1200px"
+  alt="朝焼けの棚田">
+
+<!-- 画像フォーマットの切替（WebP/AVIFがあれば優先） -->
+<picture>
+  <source srcset="/img/hero.avif" type="image/avif">
+  <source srcset="/img/hero.webp" type="image/webp">
+  <img src="/img/hero.jpg" alt="棚田に映る空" width="1200" height="630">
+</picture>
+
+<!-- 音声/動画（コントロールと字幕） -->
+<audio controls src="/media/bgm.mp3"></audio>
+<video controls width="640" height="360" poster="/media/poster.jpg">
+  <source src="/media/movie.webm" type="video/webm">
+  <source src="/media/movie.mp4" type="video/mp4">
+  <track kind="captions" src="/media/captions.vtt" srclang="ja" label="日本語字幕"> <!-- アクセシビリティ向上 -->
+</video>
+
+
+<!-- ⸻
+
+3. リスト/ナビゲーション -->
+
+<!-- 箇条書き -->
+<ul>
+  <li>りんご</li>
+  <li>バナナ</li>
+</ul>
+
+<!-- 順序付き -->
+<ol>
+  <li>準備する</li>
+  <li>実装する</li>
+</ol>
+
+<!-- 用語と説明 -->
+<dl>
+  <dt>HTML</dt>
+  <dd>文書の意味構造を記述するマークアップ言語</dd>
+</dl>
+
+<!-- ナビ（リスト+リンクが基本形） -->
+<nav aria-label="パンくず">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/docs">Docs</a></li>
+    <li aria-current="page">Install</li> <!-- 現在位置を明示 -->
+  </ol>
+</nav>
+
+
+<!-- ⸻
+
+4. セマンティックレイアウト -->
+
+<header>…</header> <!-- サイト/セクションのヘッダー -->
+<nav>…</nav>      <!-- 主ナビ or 補助ナビ -->
+<main>…</main>    <!-- 1ページに原則1つ。主内容領域 -->
+<article>…</article> <!-- 独立して再利用可能な記事やカード -->
+<section>…</section> <!-- 見出しが付く意味の区切り -->
+<aside>…</aside>   <!-- 補足情報やサイドバー -->
+<footer>…</footer> <!-- 著作権、関連リンクなど -->
+
+
+<!-- ⸻
+
+5. リンク -->
+
+<!-- 通常リンク -->
+<a href="/about">このサイトについて</a>
+
+<!-- 外部リンクはrel属性で安全対策（target=_blank時） -->
+<a href="https://example.com" target="_blank" rel="noopener noreferrer">外部サイト</a>
+
+<!-- ページ内リンク（見出しにidを付与） -->
+<h2 id="features">特長</h2>
+<a href="#features">特長へ移動</a>
+
+
+<!-- ⸻
+
+6. フォーム（HTML標準バリデーション）-->
+
+<form action="/submit" method="post" novalidate> <!-- novalidateでブラウザ検証OFF可 -->
+  <!-- ラベルはforとidで紐付け（クリックでフォーカス） -->
+  <label for="name">お名前</label>
+  <input id="name" name="name" type="text" required autocomplete="name" inputmode="text">
+
+  <label for="email">メール</label>
+  <input id="email" name="email" type="email" required autocomplete="email">
+
+  <label for="tel">電話</label>
+  <input id="tel" name="tel" type="tel" pattern="[0-9\-]+" inputmode="tel">
+
+  <label for="age">年齢</label>
+  <input id="age" name="age" type="number" min="0" max="120" step="1">
+
+  <label for="pw">パスワード</label>
+  <input id="pw" name="pw" type="password" minlength="8" autocomplete="new-password">
+
+  <fieldset> <!-- 複数入力のグループ化 -->
+    <legend>興味のある分野</legend>
+    <label><input type="checkbox" name="topics" value="web"> Web</label>
+    <label><input type="checkbox" name="topics" value="ai"> AI</label>
+  </fieldset>
+
+  <label>性別</label>
+  <label><input type="radio" name="gender" value="m"> 男性</label>
+  <label><input type="radio" name="gender" value="f"> 女性</label>
+
+  <label for="country">国</label>
+  <select id="country" name="country">
+    <option value="">選択してください</option>
+    <option>Japan</option>
+    <option>USA</option>
+  </select>
+
+  <label for="msg">メッセージ</label>
+  <textarea id="msg" name="msg" rows="5" placeholder="ご自由にどうぞ"></textarea>
+
+  <!-- 入力候補の提示（自由入力+候補） -->
+  <label for="city">都市</label>
+  <input id="city" list="cities" name="city">
+  <datalist id="cities">
+    <option value="Tokushima">
+    <option value="Tokyo">
+  </datalist>
+
+  <button type="submit">送信</button> <!-- type省略時はsubmitになる -->
+  <button type="button" onclick="alert('処理')">ただのボタン</button>
+  <button type="reset">リセット</button>
+</form>
+
+
+<!-- ⸻
+
+7. 表（データにのみ使用／レイアウト目的では使わない）-->
+
+<table>
+  <caption>売上サマリー（例）</caption> <!-- 何の表かを明示 -->
+  <thead>
+    <tr>
+      <th scope="col">月</th>
+      <th scope="col">売上</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">4月</th>
+      <td>¥120,000</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- ⸻
+
+8. 埋め込み（iframe / SVG / Canvas）-->
+
+<!-- 外部ページの埋め込み。必要最小限で使用し、sandboxで権限制限 -->
+<iframe
+  src="https://www.youtube.com/embed/xxxxx"
+  title="動画タイトル"
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen
+  sandbox="allow-same-origin allow-scripts allow-popups allow-forms">
+</iframe>
+
+<!-- インラインSVG（アイコンや図形。CSSで着色しやすい） -->
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L2 22 H22 Z"></path>
+</svg>
+
+<!-- CanvasはJSで描画（素のHTMLは空要素） -->
+<canvas id="graph" width="400" height="300"></canvas>
+
+
+<!-- ⸻
+
+9. メタ/リンク/スクリプトの実践知識 -->
+
+<!-- relの主な値例 -->
+<link rel="preload" as="image" href="/img/hero-1200.jpg"> <!-- 先読み（使いどころ厳選） -->
+<link rel="prefetch" href="/next-page.html"> <!-- 次ページの体感速度改善に -->
+<link rel="canonical" href="https://example.com/page"> <!-- 重複URLの正規化 -->
+
+<!-- JSの読み方：defer優先、モジュールならtype=module -->
+<script type="module" src="/app.mjs"></script>
+<script nomodule src="/legacy.js" defer></script> <!-- 古いブラウザ向けフォールバック -->
+
+
+<!-- ⸻
+
+10. アクセシビリティ（最低限守るルール）-->
+
+<!-- 1) 画像には適切なalt。装飾はalt=""で無視させる -->
+<img src="decor.png" alt="">
+
+<!-- 2) フォームはlabelとidで必ず関連付け -->
+<label for="email2">メール</label>
+<input id="email2" type="email" required>
+
+<!-- 3) 見出しレベルは飛ばさない（H1→H2→H3…） -->
+<h1>主題</h1>
+<h2>章</h2>
+<h3>節</h3>
+
+<!-- 4) ランドマーク要素を使う（header/main/nav/footerなど） -->
+<main id="content">…</main>
+<a href="#content" class="skip">本文へスキップ</a> <!-- キーボード利用者向け -->
+
+<!-- 5) 色だけで意味を伝えない（アイコン/テキスト併用） -->
+<p><span aria-hidden="true">●</span> エラーがあります</p>
+
+
+<!-- ⸻
+
+11. データ属性と状態管理 -->
+
+<!-- data-* はJS/CSSから参照できるカスタム属性。DOM状態の簡易管理に便利 -->
+<button data-state="idle" data-user-id="2539">実行</button>
+
+
+<!-- ⸻
+
+12. SEOの要点（HTML側）-->
+
+<!-- タイトルとディスクリプションは固有に。H1はページ主題を端的に表す -->
+<title>神山のフィールドワーク記録｜2025春</title>
+<meta name="description" content="神山まるごと高専のフィールドワークで学んだことを写真付きでまとめました。">
+
+<!-- 意味的な要素（article/section）と適切な見出し構造で文書の輪郭を明確に -->
+<article>
+  <h1>神山のフィールドワーク記録</h1>
+  <section>
+    <h2>準備</h2>
+    <p>…</p>
+  </section>
+</article>
+
+
+<!-- ⸻
+
+13. フォーム送信の実戦Tips -->
+
+<!-- CSRF対策のトークンをhiddenで送る（サーバ側と対） -->
+<input type="hidden" name="csrf_token" value="...">
+
+<!-- 入力支援：ime（日本語IMEの制御はCSS/JSで。inputmodeやautocompleteも併用） -->
+<input type="email" inputmode="email" autocomplete="email">
+
+<!-- バリデーションメッセージのカスタム（Constraint Validation API） -->
+<input id="u" required oninvalid="this.setCustomValidity('ユーザー名は必須です')" oninput="this.setCustomValidity('')">
+
+
+<!-- ⸻
+
+14. 404/メンテ等の最小ページ -->
+
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません</title>
+<main style="max-width:60ch;margin:10vh auto;padding:2rem;">
+  <h1>404 Not Found</h1>
+  <p>お探しのページは移動または削除されました。</p>
+  <p><a href="/">トップへ戻る</a></p>
+</main>
+
+
+<!-- ⸻
+
+15. よくある落とし穴チェックリスト
+	•	lang と charset は必ず設定する。
+	•	画像には意味のあるalt、装飾は空alt。
+	•	target="_blank" には rel="noopener noreferrer"。
+	•	フォーム要素は label と id を必ず結びつける。
+	•	見出しはレベルを飛ばさない（H2の次にH4はNG）。
+	•	JSは defer / type="module" を基本にして描画ブロックを避ける。
+	•	レイアウト目的で<table>や<br>多用はしない（CSSでやる）。
+
+⸻
+
+16. スターターファイル（空のCSS/JS付き） -->
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starter</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <header><h1>スターター</h1></header>
+  <main><p>ここから作り始める。</p></main>
+  <footer><small>&copy; 2025</small></footer>
+</body>
+</html>
+
+
+<!-- ⸻
+
+付録：覚えておくと捗る属性（抜粋）
+	•	画像：loading="lazy" / decoding="async" / fetchpriority="high"
+	•	リンク：download（保存させる）/ rel="ugc nofollow"（ユーザー投稿リンク）
+	•	入力：autocomplete / inputmode / enterkeyhint / autofocus / required / pattern
+	•	メディア：muted / playsinline / loop / poster
+
+⸻
+
+必要になったら、各セクションを個別テンプレに切り出して増やせます。要望があれば、フォーム完全版、OGP完全版、PWA最小構成なども用意します。
+
+⸻
+
+17. 入力タイプ（HTMLが持つ型の実用カタログ）-->
+
+<form>
+  <!-- メール：ブラウザが形式チェック・スマホで@入りキーボード -->
+  <label>Email <input type="email" name="email" required autocomplete="email"></label>
+
+  <!-- URL：プロトコル含む形式チェック -->
+  <label>Website <input type="url" name="site" placeholder="https://"></label>
+
+  <!-- TEL：自由度高い。patternで制約、inputmodeでテンキー誘導 -->
+  <label>Tel <input type="tel" name="tel" inputmode="tel" pattern="[0-9\-]+"></label>
+
+  <!-- 数値：min/max/stepを組み合わせる -->
+  <label>Age <input type="number" name="age" min="0" max="120" step="1"></label>
+
+  <!-- 日付/時間：ローカル文化圏に依存。placeholderは不要 -->
+  <label>Birthday <input type="date" name="birthday"></label>
+  <label>Meeting Time <input type="time" name="mt"></label>
+  <label>Local DateTime <input type="datetime-local" name="ldt"></label>
+  <label>Month <input type="month" name="m"></label>
+  <label>Week <input type="week" name="w"></label>
+
+  <!-- 色：カラーピッカー -->
+  <label>Theme <input type="color" name="theme" value="#ff8800"></label>
+
+  <!-- 範囲：スライダー。出力はJSや<output>で表示 -->
+  <label>Volume <input id="vol" type="range" min="0" max="100" value="40"></label>
+  <output for="vol">40</output>
+
+  <!-- ファイル：acceptで拡張子/ MIMEを制御。captureはモバイルでのカメラ起動ヒント -->
+  <label>Avatar <input type="file" name="avatar" accept="image/*" capture="environment"></label>
+
+  <!-- 複数選択 -->
+  <label>Gallery <input type="file" name="photos" accept="image/*" multiple></label>
+
+  <!-- 送信 -->
+  <button>Send</button>
+</form>
+
+
+<!-- ⸻
+
+18. フォーム高度化：バリデーション/アクセシビリティ -->
+
+<form id="signup" novalidate>
+  <!-- aria-describedbyで説明文と結びつけ、エラー表示と関連付ける -->
+  <label for="u">ユーザー名</label>
+  <input id="u" name="u" required minlength="3" aria-describedby="u-help u-err">
+  <small id="u-help">3文字以上で入力してください。</small>
+  <div id="u-err" role="alert" aria-live="polite"></div> <!-- エラーをここに表示 -->
+
+  <label for="e">メール</label>
+  <input id="e" name="e" type="email" required aria-describedby="e-err">
+  <div id="e-err" role="alert" aria-live="polite"></div>
+
+  <button type="submit">登録</button>
+</form>
+
+<script>
+// HTML標準のConstraint Validation APIを使ってメッセージを差し替える
+const form = document.getElementById('signup');
+form.addEventListener('submit', (ev) => {
+  if (!form.checkValidity()) {
+    ev.preventDefault();
+    const u = form.u, e = form.e;
+    const ue = document.getElementById('u-err');
+    const ee = document.getElementById('e-err');
+    ue.textContent = u.validity.valueMissing ? 'ユーザー名は必須です。' : u.validity.tooShort ? '短すぎます。' : '';
+    ee.textContent = e.validity.valueMissing ? 'メールは必須です。' : e.validity.typeMismatch ? 'メール形式が正しくありません。' : '';
+    u.setAttribute('aria-invalid', u.validationMessage ? 'true' : 'false');
+    e.setAttribute('aria-invalid', e.validationMessage ? 'true' : 'false');
+  }
+});
+</script>
+
+<!-- 進捗や評価に適した要素：meter/progress -->
+<label>達成度 <meter min="0" max="100" low="40" high="80" optimum="100" value="68">68%</meter></label>
+<label>アップロード <progress value="0" max="100" id="pg"></progress></label>
+
+
+<!-- ⸻
+
+19. アクセシビリティ実例：ライブ領域/ダイアログ -->
+
+<!-- ライブリージョン：動的更新を読み上げに通知 -->
+<p id="status" aria-live="polite"></p>
+<button onclick="document.getElementById('status').textContent='保存しました';">保存</button>
+
+<!-- ネイティブdialog（サポート広い）。JS最小でモーダル表示 -->
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title">確認</h2>
+  <p>削除しても良いですか？</p>
+  <form method="dialog">
+    <button value="cancel">キャンセル</button>
+    <button value="ok">OK</button>
+  </form>
+</dialog>
+<button onclick="dlg.showModal()">開く</button>
+<script>
+const dlg = document.getElementById('dlg');
+dlg.addEventListener('close', () => {
+  // dlg.returnValue に 'ok' や 'cancel' が入る
+});
+</script>
+
+
+<!-- ⸻
+
+20. 画像運用の実践：CLS対策/説明付き -->
+
+<!-- width/height を指定してレイアウトシフト（CLS）を防ぐ -->
+<figure>
+  <img src="/img/photo.jpg" alt="工房で木材を削っている様子" width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>神山の工房での制作風景（2025春）</figcaption>
+</figure>
+
+
+<!-- ⸻
+
+21. SEO/OGP完全版（必要時に選択して使う）-->
+
+<!-- head 内に置く例 -->
+<title>記事タイトル｜サイト名</title>
+<meta name="description" content="120〜160字程度の要約。検索結果に影響。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://example.com/articles/slug">
+<link rel="alternate" hreflang="ja" href="https://example.com/ja/articles/slug">
+<link rel="alternate" hreflang="en" href="https://example.com/en/articles/slug">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="サイト名">
+<meta property="og:type" content="article">
+<meta property="og:title" content="記事タイトル">
+<meta property="og:description" content="共有時の説明文">
+<meta property="og:url" content="https://example.com/articles/slug">
+<meta property="og:image" content="https://example.com/og/slug-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@site_account">
+<meta name="twitter:creator" content="@author_account">
+
+
+<!-- ⸻
+
+22. 構造化データ（JSON-LD：Article/パンくず） -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "記事タイトル",
+  "image": ["https://example.com/og/slug-1200x630.jpg"],
+  "datePublished": "2025-10-02",
+  "dateModified": "2025-10-02",
+  "author": {"@type": "Person", "name": "著者名"},
+  "publisher": {"@type": "Organization", "name": "サイト名"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://example.com/docs"},
+    {"@type": "ListItem", "position": 3, "name": "Install", "item": "https://example.com/docs/install"}
+  ]
+}
+</script>
+
+
+<!-- ⸻
+
+23. PWA最小構成（HTML側）-->
+
+<!-- head内：Web App化に必要なリンク -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0ea5e9"> <!-- 端末UIの色 -->
+<link rel="apple-touch-icon" href="/icons/192.png">
+
+<!-- body末尾付近：SW登録（defer/モジュールJSでもOK） -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+</script>
+
+
+<!-- ⸻
+
+24. Webフォント最適化（FOIT/FOUT対策の素振り） -->
+
+<!-- 先行接続＆プリロード（同一オリジンor CORS対応要） -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" href="/fonts/Inter-var.woff2" type="font/woff2" crossorigin>
+
+
+<!-- ⸻
+
+25. セキュリティ関連メタ（注：本来はHTTPヘッダ推奨） -->
+
+<!-- 本番はサーバのHTTPヘッダで設定するのが原則。metaは限定的な効果しかない場合が多い -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'"> <!-- *学習用* -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+
+<!-- ⸻
+
+26. 国際化：日本語向けの細かい記法 -->
+
+<!-- ルビ：漢字の読みを補足 -->
+<p><ruby>神山<rt>かみやま</rt></ruby>まるごと<ruby>高専<rt>こうせん</rt></ruby></p>
+
+<!-- 文章方向（アラビア語等で使用） -->
+<html lang="ar" dir="rtl"></html>
+
+<!-- 日付表現：機械可読なdatetime属性 -->
+<time datetime="2025-10-02">2025年10月2日</time>
+
+<!-- 住所は構造化の手がかりになる（見た目の装飾はCSSで） -->
+<address>
+  〒771-3001 徳島県名西郡神山町阿野<br>
+  <a href="mailto:info@example.com">info@example.com</a>
+</address>
+
+
+<!--⸻
+
+27. マークアップ便利要素：details/summary/base/template -->
+
+<!-- 折りたたみ（JS不要） -->
+<details>
+  <summary>よくある質問</summary>
+  <p>回答テキスト…</p>
+</details>
+
+<!-- baseで相対URLの基準を変更（SPA/Docsで便利）。*1ページに1つ* -->
+<base href="https://cdn.example.com/assets/">
+<a href="img/pic.jpg">相対でもCDNを指す</a>
+
+<!-- template：非表示のひな形を後でJSで複製 -->
+<template id="card-tpl">
+  <article class="card">
+    <h3 class="title"></h3>
+    <p class="body"></p>
+  </article>
+</template>
+
+
+<!-- ⸻
+
+28. エンティティ/文字参照（よく使う最小セット） -->
+
+<!-- < や & を直に書くと壊れるので文字参照を使う -->
+&lt;div&gt; と &amp;copy; と &quot;ダブルクォート&quot; と &apos;シングル&apos;
